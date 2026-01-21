@@ -4,6 +4,7 @@ import { MultipleChoiceQuestion } from './components/MultipleChoiceQuestion';
 import { RankingQuestion } from './components/RankingQuestion';
 import { OpenEndedQuestion } from './components/OpenEndedQuestion';
 import { TierListQuestion } from './components/TierListQuestion';
+import { MultiSelectQuestion } from './components/MultiSelectQuestion';
 import { INITIAL_CATEGORIES } from './data/questions';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -115,6 +116,14 @@ const GameInterface = () => {
                     <TierListQuestion
                       items={activeQuestion.tierItems}
                       correctTiers={activeQuestion.correctTiers}
+                      onAnswer={handleAnswer}
+                    />
+                  )}
+
+                  {activeQuestion.type === 'multi-select' && activeQuestion.options && activeQuestion.correctAnswers && (
+                    <MultiSelectQuestion
+                      options={activeQuestion.options}
+                      correctAnswers={activeQuestion.correctAnswers}
                       onAnswer={handleAnswer}
                     />
                   )}

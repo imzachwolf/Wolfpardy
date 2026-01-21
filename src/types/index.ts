@@ -1,4 +1,4 @@
-export type QuestionType = 'multiple-choice' | 'ranking' | 'open-ended' | 'tier-list';
+export type QuestionType = 'multiple-choice' | 'ranking' | 'open-ended' | 'tier-list' | 'multi-select';
 
 export interface TierDefinition {
     id: string;
@@ -18,9 +18,10 @@ export interface Question {
     type: QuestionType;
     prompt: string;
     mediaUrl?: string;
-    options?: string[]; // For multiple choice
+    options?: string[]; // For multiple choice and multi-select
     correctOrder?: string[]; // For ranking
     correctAnswer?: string; // For MC/Open
+    correctAnswers?: string[]; // For multi-select
     tierItems?: TierItem[]; // For tier-list (with images)
     correctTiers?: Record<string, string[]>; // For tier-list: { 'S': ['item-id'], 'A': ['item-id'] }
 }

@@ -173,10 +173,28 @@ export const INITIAL_CATEGORIES: Category[] = [
             {
                 id: 'love-100',
                 value: 100,
-                type: 'multiple-choice',
-                prompt: 'Who was my childhood fictional crush?',
-                options: ['Shego', 'Hex Girls', 'Padme', 'All of them'],
-                correctAnswer: 'All of them'
+                type: 'multi-select',
+                prompt: 'Who were my childhood crushes and/or sexual awakenings?',
+                options: [
+                    'Princess Leia (Star Wars)',
+                    'Lara Croft (Tomb Raider)',
+                    'Halle Berry (The Flintstones, Catwoman)',
+                    'Hermione Granger (Harry Potter)',
+                    'Dana Scully (The X-Files)',
+                    'Catwoman (Batman Returns)',
+                    'Buffy Summers (Buffy the Vampire Slayer)',
+                    "Evelyn O'Connell (The Mummy)",
+                    'Xena (Xena: Warrior Princess)',
+                    'Jessica Rabbit (Who Framed Roger Rabbit)',
+                    'Princess Jasmine (Aladdin)',
+                    'Lola Bunny (Space Jam)',
+                    'Ariel (The Little Mermaid)',
+                    'Shego (Kim Possible)',
+                    "The Hex Girls (Scooby-Doo! and the Witch's Ghost)",
+                    'Chel (The Road to El Dorado)',
+                    'The Mum (The Incredibles)'
+                ],
+                correctAnswers: ['Shego (Kim Possible)', "The Hex Girls (Scooby-Doo! and the Witch's Ghost)"]
             },
             {
                 id: 'love-200',

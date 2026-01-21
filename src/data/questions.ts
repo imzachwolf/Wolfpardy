@@ -74,9 +74,34 @@ export const INITIAL_CATEGORIES: Category[] = [
             {
                 id: 'house-100',
                 value: 100,
-                type: 'ranking',
+                type: 'tier-list',
                 prompt: 'Rank these house features by importance',
-                correctOrder: ['Big Kitchen', 'View', 'Backyard', 'Garage']
+                tierItems: [
+                    { id: 'mountain-view', name: '🏔️ Mountain view' },
+                    { id: 'hot-tub', name: '🛁 Hot tub' },
+                    { id: 'deck', name: '🪵 Deck' },
+                    { id: 'garage', name: '🚗 Big garage' },
+                    { id: 'master-bedroom', name: '🛏️ Masterful master bedroom' },
+                    { id: 'master-bathroom', name: '🚿 Master bathroom' },
+                    { id: 'kitchen', name: '🍳 Kitchen space' },
+                    { id: 'home-tech', name: '🤖 Home tech' },
+                    { id: 'backyard', name: '🌳 Backyard' },
+                    { id: 'open-layout', name: '🏠 Open layout' },
+                    { id: 'pantry', name: '🥫 Walk-in pantry' },
+                    { id: 'hardwood', name: '🪵 Hardwood' },
+                    { id: 'carpet', name: '🧶 Carpet' },
+                    { id: 'basement', name: '🪜 Basement' },
+                    { id: 'ceiling', name: '🛋️ Ceiling height' },
+                    { id: 'pool', name: '🏊 Pool' },
+                    { id: 'office', name: '💻 Home office' },
+                    { id: 'natural-light', name: '☀️ Natural light' },
+                ],
+                correctTiers: {
+                    'S': ['kitchen', 'master-bathroom', 'natural-light', 'backyard', 'garage'],
+                    'A': ['mountain-view', 'deck', 'open-layout', 'pantry', 'master-bedroom'],
+                    'B': ['hardwood', 'office', 'basement', 'ceiling', 'hot-tub'],
+                    'F': ['carpet', 'pool', 'home-tech']
+                }
             },
             {
                 id: 'house-200',

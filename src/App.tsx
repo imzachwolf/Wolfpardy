@@ -3,6 +3,7 @@ import { GameBoard } from './components/GameBoard';
 import { MultipleChoiceQuestion } from './components/MultipleChoiceQuestion';
 import { RankingQuestion } from './components/RankingQuestion';
 import { OpenEndedQuestion } from './components/OpenEndedQuestion';
+import { TierListQuestion } from './components/TierListQuestion';
 import { INITIAL_CATEGORIES } from './data/questions';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -32,7 +33,7 @@ const GameInterface = () => {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
       {/* Header */}
-      <header className="flex items-center justify-between px-8 py-5 bg-gradient-to-r from-slate-900 via-slate-900 to-slate-900/95 border-b border-slate-800/50 shadow-xl backdrop-blur-sm z-10">
+      <header className="relative flex items-center justify-center px-8 py-5 bg-gradient-to-r from-slate-900 via-slate-900 to-slate-900/95 border-b border-slate-800/50 shadow-xl backdrop-blur-sm z-10">
         <h1 className="text-3xl font-display tracking-tight logo-gradient flex items-center gap-2">
           WOLFPARDY
           <span className="text-3xl">🐺</span>
@@ -41,7 +42,7 @@ const GameInterface = () => {
           key={score}
           initial={{ scale: 1.2 }}
           animate={{ scale: 1 }}
-          className="text-2xl font-mono-game text-emerald-400 font-bold bg-slate-800/80 px-5 py-2.5 rounded-xl border border-emerald-500/30 score-glow"
+          className="absolute right-8 text-2xl font-mono-game text-emerald-400 font-bold bg-slate-800/80 px-5 py-2.5 rounded-xl border border-emerald-500/30 score-glow"
         >
           ${score}
         </motion.div>
@@ -106,6 +107,14 @@ const GameInterface = () => {
                   {activeQuestion.type === 'open-ended' && (
                     <OpenEndedQuestion
                       hint={activeQuestion.correctAnswer}
+                      onAnswer={handleAnswer}
+                    />
+                  )}
+
+                  {activeQuestion.type === 'tier-list' && activeQuestion.tierItems && activeQuestion.correctTiers && (
+                    <TierListQuestion
+                      items={activeQuestion.tierItems}
+                      correctTiers={activeQuestion.correctTiers}
                       onAnswer={handleAnswer}
                     />
                   )}

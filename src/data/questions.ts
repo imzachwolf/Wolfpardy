@@ -8,10 +8,15 @@ export const INITIAL_CATEGORIES: Category[] = [
             {
                 id: 'food-100',
                 value: 100,
-                type: 'multiple-choice',
-                prompt: 'Which of these is my ultimate "guilty pleasure" snack?',
-                options: ['Takis', 'Chocolate Covered Pretzels', 'Ice Cream', 'Pizza Rolls'],
-                correctAnswer: 'Takis'
+                type: 'tier-list',
+                prompt: 'Create a tier list of my favorite snacks!',
+                tierItems: ['Doritos', 'Thin Mint Cookies', 'Ice Cream', 'Greek Yogurt', 'Takis', 'Cereal', 'Potato Chips', 'Oreos', 'Reeses Cups'],
+                correctTiers: {
+                    'S': ['Takis', 'Thin Mint Cookies'],
+                    'A': ['Ice Cream', 'Oreos', 'Reeses Cups'],
+                    'B': ['Doritos', 'Cereal', 'Potato Chips'],
+                    'F': ['Greek Yogurt']
+                }
             },
             {
                 id: 'food-200',
@@ -83,7 +88,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     },
     {
         id: 'love',
-        title: 'Would you still love me if...',
+        title: 'Would you still love me if I was a worm?',
         questions: [
             {
                 id: 'love-100',

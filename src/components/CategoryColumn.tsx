@@ -15,10 +15,10 @@ export const CategoryColumn: React.FC<CategoryColumnProps> = ({ category }) => {
         <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col gap-3 min-w-[180px] max-w-[240px] flex-1"
+            className="flex flex-col gap-3 min-w-[200px] flex-1"
         >
-            <div className="category-header flex h-20 items-center justify-center rounded-xl p-3 text-center text-lg font-bold border border-slate-700/50 shadow-lg">
-                <span className="text-transparent bg-clip-text bg-gradient-to-br from-white via-slate-200 to-slate-400">
+            <div className="category-header flex min-h-[80px] items-center justify-center rounded-xl p-4 text-center text-sm font-bold border border-slate-700/50 shadow-lg leading-snug">
+                <span className="text-transparent bg-clip-text bg-gradient-to-br from-white via-slate-200 to-slate-400 break-words">
                     {category.title}
                 </span>
             </div>

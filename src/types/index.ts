@@ -1,4 +1,10 @@
-export type QuestionType = 'multiple-choice' | 'ranking' | 'open-ended';
+export type QuestionType = 'multiple-choice' | 'ranking' | 'open-ended' | 'tier-list';
+
+export interface TierDefinition {
+    id: string;
+    label: string;
+    color: string;
+}
 
 export interface Question {
     id: string;
@@ -9,6 +15,8 @@ export interface Question {
     options?: string[]; // For multiple choice
     correctOrder?: string[]; // For ranking
     correctAnswer?: string; // For MC/Open
+    tierItems?: string[]; // For tier-list
+    correctTiers?: Record<string, string[]>; // For tier-list: { 'S': ['item1'], 'A': ['item2'] }
 }
 
 export interface Category {

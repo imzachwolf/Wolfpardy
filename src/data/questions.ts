@@ -106,10 +106,31 @@ export const INITIAL_CATEGORIES: Category[] = [
             {
                 id: 'house-200',
                 value: 101,
-                type: 'multiple-choice',
-                prompt: 'Which style of home do I prefer?',
-                options: ['Modern', 'Farmhouse', 'Victorian', 'Cabin'],
-                correctAnswer: 'Modern'
+                type: 'tier-list',
+                prompt: 'Rank these mountain houses and rooms',
+                tierItems: [
+                    { id: 'a-frame', name: '🏠 A-Frame Cabin' },
+                    { id: 'glass-house', name: '🪟 Modern Glass House' },
+                    { id: 'log-cabin', name: '🪵 Rustic Log Cabin' },
+                    { id: 'stone-cottage', name: '🪨 Stone Cottage' },
+                    { id: 'treehouse', name: '🌲 Treehouse Loft' },
+                    { id: 'fireplace', name: '🔥 Cozy Fireplace Room' },
+                    { id: 'view-bedroom', name: '🛌 Panoramic View Bedroom' },
+                    { id: 'hot-tub-deck', name: '🛁 Outdoor Hot Tub Deck' },
+                    { id: 'library', name: '📚 Library with View' },
+                    { id: 'wine-cellar', name: '🍷 Stone Wine Cellar' },
+                    { id: 'pizza-oven', name: '🍕 Wood-Fired Kitchen' },
+                    { id: 'sunroom', name: '☀️ Sunroom' },
+                    { id: 'game-room', name: '🎱 Game Room' },
+                    { id: 'bunk-room', name: '🛌 Bunk Room' },
+                    { id: 'master-bath', name: '🛁 Master Bath Soaking Tub' },
+                ],
+                correctTiers: {
+                    'S': ['a-frame', 'glass-house', 'view-bedroom', 'library'],
+                    'A': ['hot-tub-deck', 'fireplace', 'master-bath', 'sunroom'],
+                    'B': ['log-cabin', 'stone-cottage', 'pizza-oven', 'treehouse'],
+                    'F': ['bunk-room', 'game-room', 'wine-cellar']
+                }
             },
             {
                 id: 'house-300',

@@ -1,0 +1,111 @@
+import type { Category } from '../types';
+
+export const INITIAL_CATEGORIES: Category[] = [
+    {
+        id: 'food',
+        title: 'Can I have a piece?',
+        questions: [
+            {
+                id: 'food-100',
+                value: 100,
+                type: 'multiple-choice',
+                prompt: 'Which of these is my ultimate "guilty pleasure" snack?',
+                options: ['Takis', 'Chocolate Covered Pretzels', 'Ice Cream', 'Pizza Rolls'],
+                correctAnswer: 'Takis'
+            },
+            {
+                id: 'food-200',
+                value: 101,
+                type: 'ranking',
+                prompt: 'Rank these cocktail ingredients in order of my preference (Highest to Lowest)',
+                correctOrder: ['Gin', 'Tequila', 'Vodka', 'Whiskey']
+            },
+            {
+                id: 'food-300',
+                value: 102,
+                type: 'open-ended',
+                prompt: 'Describe the perfect "Mountain House" dinner.',
+            }
+        ]
+    },
+    {
+        id: 'house',
+        title: "Let's play house",
+        questions: [
+            {
+                id: 'house-100',
+                value: 100,
+                type: 'ranking',
+                prompt: 'Rank these house features by importance',
+                correctOrder: ['Big Kitchen', 'View', 'Backyard', 'Garage']
+            },
+            {
+                id: 'house-200',
+                value: 101,
+                type: 'multiple-choice',
+                prompt: 'Which style of home do I prefer?',
+                options: ['Modern', 'Farmhouse', 'Victorian', 'Cabin'],
+                correctAnswer: 'Modern'
+            },
+            {
+                id: 'house-300',
+                value: 102,
+                type: 'open-ended',
+                prompt: 'What is your favorite "house date" activity?',
+            }
+        ]
+    },
+    {
+        id: 'ick',
+        title: 'Sick or Ick',
+        questions: [
+            {
+                id: 'ick-100',
+                value: 100,
+                type: 'open-ended',
+                prompt: 'Name one of my hidden talents.',
+            },
+            {
+                id: 'ick-200',
+                value: 101,
+                type: 'multiple-choice',
+                prompt: 'Which of these gives me the "ick"?',
+                options: ['Loud chewing', 'Slow walkers', 'Bad Tipper', 'All of the above'],
+                correctAnswer: 'All of the above'
+            },
+            {
+                id: 'ick-300',
+                value: 102,
+                type: 'open-ended',
+                prompt: 'What is the "baddest" thing I have ever done?',
+            }
+        ]
+    },
+    {
+        id: 'love',
+        title: 'Would you still love me if...',
+        questions: [
+            {
+                id: 'love-100',
+                value: 100,
+                type: 'multiple-choice',
+                prompt: 'Who was my childhood fictional crush?',
+                options: ['Shego', 'Hex Girls', 'Padme', 'All of them'],
+                correctAnswer: 'All of them'
+            },
+            {
+                id: 'love-200',
+                value: 101,
+                type: 'ranking',
+                prompt: 'Rank my Love Languages',
+                correctOrder: ['Quality Time', 'Physical Touch', 'Acts of Service', 'Words of Affirmation']
+            },
+            {
+                id: 'love-300',
+                value: 102,
+                type: 'open-ended',
+                prompt: 'What do I do if someone gifts me something I do not like?',
+            }
+        ]
+    }
+];

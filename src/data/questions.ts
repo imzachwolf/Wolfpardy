@@ -10,12 +10,12 @@ export const INITIAL_CATEGORIES: Category[] = [
                 value: 100,
                 type: 'tier-list',
                 prompt: 'Create a tier list of my favorite snacks!',
-                tierItems: ['Doritos', 'Thin Mint Cookies', 'Ice Cream', 'Greek Yogurt', 'Takis', 'Cereal', 'Potato Chips', 'Oreos', 'Reeses Cups'],
+                tierItems: ['🔺 Doritos', '🍪 Thin Mints', '🍦 Ice Cream', '🥛 Greek Yogurt', '🌶️ Takis', '🥣 Cereal', '🥔 Potato Chips', '🖤 Oreos', '🟠 Reeses Cups'],
                 correctTiers: {
-                    'S': ['Takis', 'Thin Mint Cookies'],
-                    'A': ['Ice Cream', 'Oreos', 'Reeses Cups'],
-                    'B': ['Doritos', 'Cereal', 'Potato Chips'],
-                    'F': ['Greek Yogurt']
+                    'S': ['🌶️ Takis', '🍪 Thin Mints'],
+                    'A': ['🍦 Ice Cream', '🖤 Oreos', '🟠 Reeses Cups'],
+                    'B': ['🔺 Doritos', '🥣 Cereal', '🥔 Potato Chips'],
+                    'F': ['🥛 Greek Yogurt']
                 }
             },
             {

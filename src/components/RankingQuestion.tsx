@@ -7,8 +7,9 @@ import {
     PointerSensor,
     useSensor,
     useSensors,
+    DragOverlay,
 } from '@dnd-kit/core';
-import type { DragEndEvent } from '@dnd-kit/core';
+import type { DragEndEvent, DragStartEvent } from '@dnd-kit/core';
 import {
     arrayMove,
     SortableContext,
@@ -24,9 +25,10 @@ interface SortableItemProps {
     id: string;
     disabled: boolean;
     result?: 'correct' | 'wrong' | null;
+    isDragOverlay?: boolean;
 }
 
-const SortableItem: React.FC<SortableItemProps> = ({ id, disabled, result }) => {
+const SortableItem: React.FC<SortableItemProps> = ({ id, disabled, result, isDragOverlay = false }) => {
     const {
         attributes,
         listeners,
@@ -41,34 +43,67 @@ const SortableItem: React.FC<SortableItemProps> = ({ id, disabled, result }) => 
         transition,
     };
 
+    // When being dragged, make the original item semi-transparent
+    if (isDragging && !isDragOverlay) {
+        return (
+            <div
+                ref={setNodeRef}
+                style={style}
+                className="flex items-center gap-4 p-4 rounded-xl border-2 border-dashed border-indigo-500/50 bg-slate-800/50 opacity-40"
+            >
+                <div className="p-2">
+                    <GripVertical size={20} className="text-slate-600" />
+                </div>
+                <span className="flex-1 font-medium text-lg text-slate-600">{id}</span>
+            </div>
+        );
+    }
+
     return (
         <motion.div
-            ref={setNodeRef}
-            style={style}
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
+            ref={!isDragOverlay ? setNodeRef : undefined}
+            style={!isDragOverlay ? style : undefined}
+            initial={!isDragOverlay ? { opacity: 0, x: -20 } : false}
+            animate={!isDragOverlay ? { opacity: 1, x: 0 } : false}
             className={clsx(
-                "flex items-center gap-4 p-4 rounded-xl border-2 transition-colors",
-                isDragging && "z-50 shadow-2xl",
-                !result && "bg-slate-700 border-slate-600",
+                "flex items-center gap-4 p-4 rounded-xl border-2 transition-all",
+                isDragOverlay && "shadow-2xl scale-105 rotate-1 ring-2 ring-indigo-500 ring-offset-2 ring-offset-slate-900",
+                !result && !isDragOverlay && "bg-slate-700 border-slate-600",
+                !result && isDragOverlay && "bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-400",
                 result === 'correct' && "bg-emerald-600/20 border-emerald-500",
                 result === 'wrong' && "bg-red-600/20 border-red-500"
             )}
         >
             <div
-                {...attributes}
-                {...listeners}
+                {...(!isDragOverlay ? attributes : {})}
+                {...(!isDragOverlay ? listeners : {})}
                 className={clsx(
-                    "p-2 rounded-lg transition-colors cursor-grab active:cursor-grabbing",
+                    "p-2 rounded-lg transition-colors",
+                    isDragOverlay ? "text-white cursor-grabbing" : "cursor-grab active:cursor-grabbing",
                     disabled ? "text-slate-600" : "text-slate-400 hover:text-white hover:bg-slate-600"
                 )}
             >
                 <GripVertical size={20} />
             </div>
-            <span className="flex-1 font-medium text-lg">{id}</span>
+            <span className={clsx(
+                "flex-1 font-medium text-lg",
+                isDragOverlay && "text-white font-semibold"
+            )}>{id}</span>
             {result === 'correct' && <Check className="text-emerald-400" size={24} />}
             {result === 'wrong' && <X className="text-red-400" size={24} />}
         </motion.div>
+    );
+};
+
+// Standalone item component for the overlay (not connected to sortable)
+const DragOverlayItem: React.FC<{ id: string }> = ({ id }) => {
+    return (
+        <div className="flex items-center gap-4 p-4 rounded-xl border-2 shadow-2xl scale-105 rotate-1 ring-2 ring-indigo-500 ring-offset-2 ring-offset-slate-900 bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-400 cursor-grabbing">
+            <div className="p-2 text-white">
+                <GripVertical size={20} />
+            </div>
+            <span className="flex-1 font-semibold text-lg text-white">{id}</span>
+        </div>
     );
 };
 
@@ -96,16 +131,26 @@ export const RankingQuestion: React.FC<RankingQuestionProps> = ({
     const [orderedItems, setOrderedItems] = useState<string[]>(shuffledItems);
     const [hasSubmitted, setHasSubmitted] = useState(false);
     const [itemResults, setItemResults] = useState<Record<string, 'correct' | 'wrong'>>({});
+    const [activeId, setActiveId] = useState<string | null>(null);
 
     const sensors = useSensors(
-        useSensor(PointerSensor),
+        useSensor(PointerSensor, {
+            activationConstraint: {
+                distance: 5, // Small threshold to prevent accidental drags
+            },
+        }),
         useSensor(KeyboardSensor, {
             coordinateGetter: sortableKeyboardCoordinates,
         })
     );
 
+    const handleDragStart = (event: DragStartEvent) => {
+        setActiveId(event.active.id as string);
+    };
+
     const handleDragEnd = (event: DragEndEvent) => {
         const { active, over } = event;
+        setActiveId(null);
 
         if (over && active.id !== over.id) {
             setOrderedItems((items) => {
@@ -142,6 +187,7 @@ export const RankingQuestion: React.FC<RankingQuestionProps> = ({
             <DndContext
                 sensors={sensors}
                 collisionDetection={closestCenter}
+                onDragStart={handleDragStart}
                 onDragEnd={handleDragEnd}
             >
                 <SortableContext
@@ -165,6 +211,13 @@ export const RankingQuestion: React.FC<RankingQuestionProps> = ({
                         ))}
                     </div>
                 </SortableContext>
+
+                <DragOverlay dropAnimation={{
+                    duration: 200,
+                    easing: 'cubic-bezier(0.18, 0.67, 0.6, 1.22)',
+                }}>
+                    {activeId ? <DragOverlayItem id={activeId} /> : null}
+                </DragOverlay>
             </DndContext>
 
             {!hasSubmitted && (
@@ -198,3 +251,4 @@ export const RankingQuestion: React.FC<RankingQuestionProps> = ({
         </div>
     );
 };
+

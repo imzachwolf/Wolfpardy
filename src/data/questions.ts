@@ -21,12 +21,18 @@ export const INITIAL_CATEGORIES: Category[] = [
                     { id: 'oreos', name: 'Oreos', imageUrl: '/snacks/oreos.png' },
                     { id: 'reeses', name: 'Reeses Cups', imageUrl: '/snacks/reeses.png' },
                     { id: 'jordan-s', name: 'Jordan S.', imageUrl: '/snacks/jordan-s.jpg' },
+                    { id: 'pretzels', name: 'Pretzels', imageUrl: '/snacks/pretzels.png' },
+                    { id: 'popcorn', name: 'Popcorn', imageUrl: '/snacks/popcorn.png' },
+                    { id: 'apples', name: 'Apples', imageUrl: '/snacks/apples.png' },
+                    { id: 'watermelon', name: 'Watermelon', imageUrl: '/snacks/watermelon.png' },
+                    { id: 'beef-jerky', name: 'Beef Jerky', imageUrl: '/snacks/beef-jerky.png' },
+                    { id: 'twinkies', name: 'Twinkies', imageUrl: '/snacks/twinkies.png' },
                 ],
                 correctTiers: {
-                    'S': ['takis', 'thin-mints', 'jordan-s'],
-                    'A': ['ice-cream', 'oreos', 'reeses'],
-                    'B': ['doritos', 'cereal', 'potato-chips'],
-                    'F': ['greek-yogurt']
+                    'S': ['takis', 'thin-mints', 'jordan-s', 'watermelon'],
+                    'A': ['ice-cream', 'oreos', 'reeses', 'popcorn', 'beef-jerky'],
+                    'B': ['doritos', 'cereal', 'potato-chips', 'pretzels', 'apples'],
+                    'F': ['greek-yogurt', 'twinkies']
                 }
             },
             {

@@ -20,9 +20,10 @@ export const INITIAL_CATEGORIES: Category[] = [
                     { id: 'potato-chips', name: 'Potato Chips', imageUrl: '/snacks/potato-chips.png' },
                     { id: 'oreos', name: 'Oreos', imageUrl: '/snacks/oreos.png' },
                     { id: 'reeses', name: 'Reeses Cups', imageUrl: '/snacks/reeses.png' },
+                    { id: 'jordan-s', name: 'Jordan S.', imageUrl: '/snacks/jordan-s.jpg' },
                 ],
                 correctTiers: {
-                    'S': ['takis', 'thin-mints'],
+                    'S': ['takis', 'thin-mints', 'jordan-s'],
                     'A': ['ice-cream', 'oreos', 'reeses'],
                     'B': ['doritos', 'cereal', 'potato-chips'],
                     'F': ['greek-yogurt']

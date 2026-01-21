@@ -32,17 +32,23 @@ const GameInterface = () => {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
       {/* Header */}
-      <header className="flex items-center justify-between px-8 py-4 bg-slate-900 border-b border-slate-800 shadow-sm z-10">
-        <h1 className="text-2xl font-black tracking-tighter text-indigo-500">
-          WOLFPARDY 🐺
+      <header className="flex items-center justify-between px-8 py-5 bg-gradient-to-r from-slate-900 via-slate-900 to-slate-900/95 border-b border-slate-800/50 shadow-xl backdrop-blur-sm z-10">
+        <h1 className="text-3xl font-display tracking-tight logo-gradient flex items-center gap-2">
+          WOLFPARDY
+          <span className="text-3xl">🐺</span>
         </h1>
-        <div className="text-xl font-mono text-emerald-400 font-bold bg-slate-800 px-4 py-2 rounded-md border border-slate-700">
+        <motion.div
+          key={score}
+          initial={{ scale: 1.2 }}
+          animate={{ scale: 1 }}
+          className="text-2xl font-mono-game text-emerald-400 font-bold bg-slate-800/80 px-5 py-2.5 rounded-xl border border-emerald-500/30 score-glow"
+        >
           ${score}
-        </div>
+        </motion.div>
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 overflow-hidden flex flex-col items-center justify-start">
+      <main className="flex-1 overflow-hidden flex flex-col items-center justify-center py-8">
         <AnimatePresence mode="wait">
           {activeQuestion ? (
             <motion.div
@@ -50,20 +56,34 @@ const GameInterface = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/95 backdrop-blur-sm p-8"
+              className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 backdrop-blur-md p-8"
             >
               <motion.div
-                initial={{ scale: 0.9, y: 20 }}
-                animate={{ scale: 1, y: 0 }}
-                exit={{ scale: 0.9, y: 20 }}
-                className="w-full max-w-4xl rounded-2xl border-4 border-indigo-500 bg-slate-800 p-12 shadow-2xl text-center space-y-8 max-h-[90vh] overflow-y-auto"
+                initial={{ scale: 0.9, y: 30, opacity: 0 }}
+                animate={{ scale: 1, y: 0, opacity: 1 }}
+                exit={{ scale: 0.95, y: -20, opacity: 0 }}
+                transition={{ type: "spring", damping: 25, stiffness: 300 }}
+                className="w-full max-w-4xl rounded-3xl modal-border p-10 shadow-2xl text-center space-y-8 max-h-[90vh] overflow-y-auto"
               >
-                <div className="text-indigo-400 font-mono text-xl uppercase tracking-widest">
-                  For ${activeQuestion.value}
-                </div>
-                <h2 className="text-3xl md:text-4xl font-bold leading-tight">
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.1 }}
+                  className="font-mono-game text-xl tracking-widest"
+                >
+                  <span className="text-indigo-400">FOR</span>
+                  <span className="ml-3 text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">
+                    ${activeQuestion.value}
+                  </span>
+                </motion.div>
+                <motion.h2
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.15 }}
+                  className="text-3xl md:text-4xl font-bold leading-tight text-white"
+                >
                   {activeQuestion.prompt}
-                </h2>
+                </motion.h2>
 
                 {/* Question Type Components */}
                 <div className="py-4">
@@ -93,7 +113,7 @@ const GameInterface = () => {
 
                 <button
                   onClick={() => setActiveQuestion(null)}
-                  className="text-slate-500 hover:text-slate-300 transition-colors text-sm"
+                  className="text-slate-500 hover:text-slate-300 transition-colors text-sm opacity-60 hover:opacity-100"
                 >
                   Cancel (no points)
                 </button>

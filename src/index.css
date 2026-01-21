@@ -1,9 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --glow-indigo: 0 0 20px rgba(99, 102, 241, 0.5), 0 0 40px rgba(99, 102, 241, 0.2);
+    --glow-emerald: 0 0 20px rgba(16, 185, 129, 0.5), 0 0 40px rgba(16, 185, 129, 0.2);
+  }
+
   body {
-    @apply bg-slate-900 text-slate-100 font-sans;
+    @apply bg-slate-950 text-slate-100 antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.9), rgb(2, 6, 23));
+  }
+}
+
+@layer components {
+  .tile-glow {
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+  }
+
+  .tile-glow:hover {
+    box-shadow: var(--glow-indigo);
+  }
+
+  .score-glow {
+    box-shadow: var(--glow-emerald);
+    text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+  }
+
+  .logo-gradient {
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .category-header {
+    background: linear-gradient(180deg, rgba(51, 65, 85, 0.9) 0%, rgba(30, 41, 59, 0.95) 100%);
+    backdrop-filter: blur(8px);
+  }
+
+  .modal-border {
+    border: 3px solid transparent;
+    background: linear-gradient(rgba(30, 41, 59, 0.95), rgba(30, 41, 59, 0.95)) padding-box,
+      linear-gradient(135deg, #6366f1, #a855f7, #ec4899) border-box;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 900;
+  }
+
+  .font-mono-game {
+    font-family: 'JetBrains Mono', monospace;
   }
 }

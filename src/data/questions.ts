@@ -38,9 +38,26 @@ export const INITIAL_CATEGORIES: Category[] = [
             {
                 id: 'food-200',
                 value: 101,
-                type: 'ranking',
-                prompt: 'Rank these cocktail ingredients in order of my preference (Highest to Lowest)',
-                correctOrder: ['Gin', 'Tequila', 'Vodka', 'Whiskey']
+                type: 'tier-list',
+                prompt: 'Rank these cocktails based on my preference!',
+                tierItems: [
+                    { id: 'margarita', name: '🍸 Margarita' },
+                    { id: 'mojito', name: '🌿 Mojito' },
+                    { id: 'old-fashioned', name: '🥃 Old Fashioned' },
+                    { id: 'martini', name: '🍸 Martini' },
+                    { id: 'cosmopolitan', name: '🍸 Cosmopolitan' },
+                    { id: 'daiquiri', name: '🍹 Daiquiri' },
+                    { id: 'manhattan', name: '🥃 Manhattan' },
+                    { id: 'moscow-mule', name: '🍺 Moscow Mule' },
+                    { id: 'pina-colada', name: '🍍 Pina Colada' },
+                    { id: 'whiskey-sour', name: '🍋 Whiskey Sour' },
+                ],
+                correctTiers: {
+                    'S': ['margarita', 'old-fashioned', 'moscow-mule'],
+                    'A': ['mojito', 'whiskey-sour', 'daiquiri'],
+                    'B': ['martini', 'manhattan'],
+                    'F': ['cosmopolitan', 'pina-colada']
+                }
             },
             {
                 id: 'food-300',

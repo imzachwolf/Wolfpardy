@@ -10,12 +10,22 @@ export const INITIAL_CATEGORIES: Category[] = [
                 value: 100,
                 type: 'tier-list',
                 prompt: 'Create a tier list of my favorite snacks!',
-                tierItems: ['🔺 Doritos', '🍪 Thin Mints', '🍦 Ice Cream', '🥛 Greek Yogurt', '🌶️ Takis', '🥣 Cereal', '🥔 Potato Chips', '🖤 Oreos', '🟠 Reeses Cups'],
+                tierItems: [
+                    { id: 'doritos', name: 'Doritos', imageUrl: '/snacks/doritos.png' },
+                    { id: 'thin-mints', name: 'Thin Mints', imageUrl: '/snacks/thin-mints.png' },
+                    { id: 'ice-cream', name: 'Ice Cream', imageUrl: '/snacks/ice-cream.png' },
+                    { id: 'greek-yogurt', name: 'Greek Yogurt', imageUrl: '/snacks/greek-yogurt.png' },
+                    { id: 'takis', name: 'Takis', imageUrl: '/snacks/takis.png' },
+                    { id: 'cereal', name: 'Cereal', imageUrl: '/snacks/cereal.png' },
+                    { id: 'potato-chips', name: 'Potato Chips', imageUrl: '/snacks/potato-chips.png' },
+                    { id: 'oreos', name: 'Oreos', imageUrl: '/snacks/oreos.png' },
+                    { id: 'reeses', name: 'Reeses Cups', imageUrl: '/snacks/reeses.png' },
+                ],
                 correctTiers: {
-                    'S': ['🌶️ Takis', '🍪 Thin Mints'],
-                    'A': ['🍦 Ice Cream', '🖤 Oreos', '🟠 Reeses Cups'],
-                    'B': ['🔺 Doritos', '🥣 Cereal', '🥔 Potato Chips'],
-                    'F': ['🥛 Greek Yogurt']
+                    'S': ['takis', 'thin-mints'],
+                    'A': ['ice-cream', 'oreos', 'reeses'],
+                    'B': ['doritos', 'cereal', 'potato-chips'],
+                    'F': ['greek-yogurt']
                 }
             },
             {

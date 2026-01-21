@@ -6,6 +6,12 @@ export interface TierDefinition {
     color: string;
 }
 
+export interface TierItem {
+    id: string;
+    name: string;
+    imageUrl?: string;
+}
+
 export interface Question {
     id: string;
     value: number; // 100, 200, 300 etc (mapped to 101, 102 in UI if needed)
@@ -15,8 +21,8 @@ export interface Question {
     options?: string[]; // For multiple choice
     correctOrder?: string[]; // For ranking
     correctAnswer?: string; // For MC/Open
-    tierItems?: string[]; // For tier-list
-    correctTiers?: Record<string, string[]>; // For tier-list: { 'S': ['item1'], 'A': ['item2'] }
+    tierItems?: TierItem[]; // For tier-list (with images)
+    correctTiers?: Record<string, string[]>; // For tier-list: { 'S': ['item-id'], 'A': ['item-id'] }
 }
 
 export interface Category {

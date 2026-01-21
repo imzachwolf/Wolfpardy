@@ -63,7 +63,7 @@ export const INITIAL_CATEGORIES: Category[] = [
                 id: 'food-300',
                 value: 102,
                 type: 'open-ended',
-                prompt: 'Describe the perfect "Mountain House" dinner.',
+                prompt: 'Describe your perfect dinner date in and dinner date out.',
             }
         ]
     },

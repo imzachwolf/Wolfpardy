@@ -63,30 +63,31 @@ const SortableItem: React.FC<SortableItemProps> = ({ id, disabled, result, isDra
         <motion.div
             ref={!isDragOverlay ? setNodeRef : undefined}
             style={!isDragOverlay ? style : undefined}
+            {...(!isDragOverlay ? attributes : {})}
+            {...(!isDragOverlay ? listeners : {})}
             initial={!isDragOverlay ? { opacity: 0, x: -20 } : false}
             animate={!isDragOverlay ? { opacity: 1, x: 0 } : false}
             className={clsx(
                 "flex items-center gap-4 p-4 rounded-xl border-2 transition-all",
                 isDragOverlay && "shadow-2xl scale-105 rotate-1 ring-2 ring-indigo-500 ring-offset-2 ring-offset-slate-900",
-                !result && !isDragOverlay && "bg-slate-700 border-slate-600",
-                !result && isDragOverlay && "bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-400",
+                !result && !isDragOverlay && "bg-slate-700 border-slate-600 cursor-grab active:cursor-grabbing",
+                !result && isDragOverlay && "bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-400 cursor-grabbing",
                 result === 'correct' && "bg-emerald-600/20 border-emerald-500",
-                result === 'wrong' && "bg-red-600/20 border-red-500"
+                result === 'wrong' && "bg-red-600/20 border-red-500",
+                disabled && "cursor-default"
             )}
         >
             <div
-                {...(!isDragOverlay ? attributes : {})}
-                {...(!isDragOverlay ? listeners : {})}
                 className={clsx(
                     "p-2 rounded-lg transition-colors",
-                    isDragOverlay ? "text-white cursor-grabbing" : "cursor-grab active:cursor-grabbing",
-                    disabled ? "text-slate-600" : "text-slate-400 hover:text-white hover:bg-slate-600"
+                    isDragOverlay ? "text-white" : "",
+                    disabled ? "text-slate-600" : "text-slate-400"
                 )}
             >
                 <GripVertical size={20} />
             </div>
             <span className={clsx(
-                "flex-1 font-medium text-lg",
+                "flex-1 font-medium text-lg select-none",
                 isDragOverlay && "text-white font-semibold"
             )}>{id}</span>
             {result === 'correct' && <Check className="text-emerald-400" size={24} />}

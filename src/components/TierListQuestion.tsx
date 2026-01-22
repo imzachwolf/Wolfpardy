@@ -63,7 +63,7 @@ const DraggableItem: React.FC<{ item: TierItem; isInTier?: boolean }> = ({ item,
         >
             {item.imageUrl && (
                 <img
-                    src={item.imageUrl}
+                    src={import.meta.env.BASE_URL + item.imageUrl.replace(/^\//, '')}
                     alt={item.name}
                     className={clsx(
                         "rounded-md object-cover",
@@ -86,7 +86,7 @@ const DragOverlayItem: React.FC<{ item: TierItem }> = ({ item }) => (
     <div className="flex flex-col items-center gap-1 p-2 rounded-lg bg-gradient-to-br from-indigo-600 to-purple-600 shadow-2xl border-2 border-white/30 scale-110 rotate-2 cursor-grabbing w-20">
         {item.imageUrl && (
             <img
-                src={item.imageUrl}
+                src={import.meta.env.BASE_URL + item.imageUrl.replace(/^\//, '')}
                 alt={item.name}
                 className="w-14 h-14 rounded-md object-cover"
             />
